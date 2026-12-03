@@ -16,7 +16,7 @@
   <link rel="preload" href="fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="img/headshot-2026-800.webp" imagesrcset="img/headshot-2026-800.webp 800w, img/headshot-2026-1600.webp 1600w" imagesizes="(max-width: 900px) 90vw, 36vw">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=5">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23001e44'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='17' fill='%23d9d4c8' text-anchor='middle'%3EG%3C/text%3E%3Ccircle cx='24.5' cy='21' r='2.2' fill='%231e407c'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -26,9 +26,10 @@
     <nav class="wrap nav" aria-label="Main">
       <a class="wordmark" href="#top" aria-label="Gavan Quimby, back to top">Gavan Quimby<i aria-hidden="true"></i></a>
       <ul class="nav-links" id="nav-links">
+        <li><a href="#story">Story</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#credentials">Credentials</a></li>
         <li><a href="#linkedin">LinkedIn</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a class="nav-cta" href="documents/gavan-quimby-resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
@@ -72,33 +73,56 @@
       </div>
     </section>
 
+    <!-- Story: click-through photo chapters -->
+    <section class="story" id="story" aria-roledescription="carousel" aria-label="How I got here">
+      <div class="wrap story-grid">
+        <div class="story-head"><h2>How I got here</h2><p>From student government to campus IT, in four photos.</p></div>
+        <div class="story-stage">
+          <figure class="story-pic is-on" data-i="0"><img src="img/sga-headshot-800.webp" srcset="img/sga-headshot-800.webp 800w, img/sga-headshot-1600.webp 1365w" sizes="(max-width: 900px) 92vw, 50vw" width="800" height="1200" alt="Gavan Quimby in a suit and tie during his term as Student Government president"></figure>
+          <figure class="story-pic" data-i="1"><img src="img/GavanAward-800.webp" srcset="img/GavanAward-800.webp 800w, img/GavanAward-1600.webp 1439w" sizes="(max-width: 900px) 92vw, 50vw" width="800" height="1200" alt="Gavan Quimby receiving an award certificate at Penn State Scranton" loading="lazy"></figure>
+          <figure class="story-pic" data-i="2"><img src="img/settlers-gavan-pose-800.webp" srcset="img/settlers-gavan-pose-800.webp 800w, img/settlers-gavan-pose-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 50vw" width="800" height="1067" alt="Gavan Quimby on site at a Settlers Hospitality property, next to a large bronze bell" loading="lazy" style="object-position: 78% 40%"></figure>
+          <figure class="story-pic" data-i="3"><img src="img/gavan-speak-800.webp" srcset="img/gavan-speak-800.webp 800w, img/gavan-speak-1600.webp 1023w" sizes="(max-width: 900px) 92vw, 50vw" width="800" height="608" alt="Gavan Quimby speaking to a group, wearing a Penn State polo" loading="lazy" style="object-position: 62% 30%"></figure>
+        </div>
+        <ol class="story-list">
+          <li class="story-ch is-on" data-i="0"><p class="story-num">01 / 04</p><h3>Student Government President</h3><p>Two terms leading Penn State Scranton's SGA, 2024 to 2026. I represented 26+ clubs and presented legislation to 18 Penn State SGAs.</p></li>
+          <li class="story-ch" data-i="1"><p class="story-num">02 / 04</p><h3>Recognized for it</h3><p>SGA President Award in 2025 and the Patrick J. Rose Award in 2024, with Dean's List from 2023 to 2026.</p></li>
+          <li class="story-ch" data-i="2"><p class="story-num">03 / 04</p><h3>Into the field</h3><p>Summer 2025 as the IT intern at Settlers Hospitality: six hotels, nine restaurants, and a lot of cable.</p></li>
+          <li class="story-ch" data-i="3"><p class="story-num">04 / 04</p><h3>Campus IT, three campuses</h3><p>Since September 2026 I've supported Penn State Hazleton, Scranton, and Wilkes-Barre as an IT Support Specialist.</p></li>
+        </ol>
+        <div class="story-controls">
+          <button class="story-arrow" type="button" data-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button>
+          <div class="story-dots" role="group" aria-label="Choose a photo">
+            <button class="story-dot is-on" type="button" data-i="0" aria-label="Show Student Government President" aria-current="true"><span></span></button>
+            <button class="story-dot" type="button" data-i="1" aria-label="Show Recognized for it"><span></span></button>
+            <button class="story-dot" type="button" data-i="2" aria-label="Show Into the field"><span></span></button>
+            <button class="story-dot" type="button" data-i="3" aria-label="Show Campus IT, three campuses"><span></span></button>
+          </div>
+          <button class="story-arrow" type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
+        <p class="story-live" aria-live="polite"></p>
+      </div>
+    </section>
+
     <!-- Current role -->
     <section class="field" id="work">
-      <div class="wrap">
-        <div class="section-head">
+      <div class="wrap role-grid">
+        <div class="role-intro">
           <h2>On the job at Penn State Hazleton</h2>
-          <p>I'm the person faculty and students find when a podium projector won't wake up, a laptop needs imaging, or a new hire needs to get onto the network.</p>
-        </div>
-        <div class="role-grid">
-          <div class="ph role-photo">
-            <img src="img/gavan-speak-800.webp" srcset="img/gavan-speak-800.webp 800w, img/gavan-speak-1600.webp 1023w" sizes="(max-width: 900px) 90vw, 45vw" width="800" height="608" alt="Gavan Quimby speaking to a group, wearing a Penn State polo" loading="lazy">
+          <p>The person faculty and students find when a projector won't wake up, a laptop needs imaging, or a new hire needs network access.</p>
+          <div class="role-head">
+            <h3>IT User Support</h3>
+            <p class="meta">Penn State Hazleton · Sep 2026 – present</p>
           </div>
-          <div>
-            <div class="role-head">
-              <h3>IT User Support</h3>
-              <p class="meta">Penn State Hazleton · Sep 2026 – present</p>
-            </div>
-            <ol class="ledger">
-              <li><b>Weekly</b><span>50+ hardware, software, and network incidents and service requests resolved each week through ServiceNow.</span></li>
-              <li><b>AV</b><span>Classroom, lab, and common-area upgrades, with Extron control systems set to run podium projection and displays automatically.</span></li>
-              <li><b>3 campuses</b><span>I organize the daily and weekly meetings among IT staff at Hazleton, Scranton, and Wilkes-Barre.</span></li>
-              <li><b>Lifecycle</b><span>Workstations configured, maintained, and decommissioned across their whole lifecycle, tracked as assets and processed for salvage.</span></li>
-            </ol>
-            <ul class="tools" aria-label="Tools used">
-              <li>ServiceNow</li><li>Extron</li><li>Windows imaging</li><li>Asset lifecycle</li><li>User onboarding</li>
-            </ul>
-          </div>
+          <ul class="tools" aria-label="Tools used">
+            <li>ServiceNow</li><li>Extron</li><li>Windows imaging</li><li>Asset lifecycle</li><li>User onboarding</li>
+          </ul>
         </div>
+        <ol class="ledger">
+          <li><b>Weekly</b><span>50+ incidents and service requests resolved through ServiceNow.</span></li>
+          <li><b>AV</b><span>Classroom and lab AV upgrades, with Extron systems running podium projection automatically.</span></li>
+          <li><b>3 campuses</b><span>I organize the daily and weekly IT staff meetings across Hazleton, Scranton, and Wilkes-Barre.</span></li>
+          <li><b>Lifecycle</b><span>Workstations set up, maintained, and retired, tracked as assets in ServiceNow.</span></li>
+        </ol>
       </div>
     </section>
 
@@ -107,12 +131,12 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Settlers Internship</h2>
-          <div class="org-line"><img class="org-logo" src="img/settlers-logo.webp" width="240" height="240" alt="Settlers Hospitality Group logo" loading="lazy"><p>As the IT intern at Settlers Hospitality Group I supported six hotels and nine restaurants: mounting access points, cleaning up network closets, installing cameras and smart locks, and standing up the POS for a restaurant opening.</p></div>
+          <div class="org-line"><img class="org-logo" src="img/settlers-logo.webp" width="240" height="240" alt="Settlers Hospitality Group logo" loading="lazy"><p>Six hotels, nine restaurants, one summer: access points, network closets, cameras, smart locks, and a restaurant POS launch.</p></div>
         </div>
         <div class="sheet">
-          <div class="ph s1"><img src="img/settlers-gavan-pose-800.webp" srcset="img/settlers-gavan-pose-800.webp 800w, img/settlers-gavan-pose-1600.webp 1600w" sizes="(max-width: 860px) 90vw, 40vw" width="800" height="1067" alt="Gavan Quimby on site at a Settlers Hospitality property, next to a large bronze bell" loading="lazy"></div>
+          <div class="ph s1"><img src="img/settlers-gavan-closet-800.webp" srcset="img/settlers-gavan-closet-800.webp 800w, img/settlers-gavan-closet-1600.webp 1600w" sizes="(max-width: 860px) 90vw, 40vw" width="800" height="1067" alt="Gavan Quimby holding a bundle of network cable in a technology closet" loading="lazy"></div>
           <div class="ph s2"><img src="img/settlers-lehigh-property-800.webp" srcset="img/settlers-lehigh-property-800.webp 800w, img/settlers-lehigh-property-1600.webp 1600w" sizes="(max-width: 860px) 45vw, 32vw" width="800" height="1067" alt="Restaurant dining room with a black and white geometric tile floor" loading="lazy"></div>
-          <div class="ph s3"><img src="img/settlers-gavan-closet-800.webp" srcset="img/settlers-gavan-closet-800.webp 800w, img/settlers-gavan-closet-1600.webp 1600w" sizes="(max-width: 860px) 45vw, 24vw" width="800" height="1067" alt="Gavan Quimby holding a bundle of network cable in a technology closet" loading="lazy"></div>
+          <div class="ph s3"><img src="img/settlers-ap-2-800.webp" srcset="img/settlers-ap-2-800.webp 800w, img/settlers-ap-2-1600.webp 1600w" sizes="(max-width: 860px) 45vw, 24vw" width="800" height="1067" alt="Outdoor wireless access point mounted on a building" loading="lazy"></div>
           <div class="ph s4"><img src="img/settlers-micros-800.webp" srcset="img/settlers-micros-800.webp 800w, img/settlers-micros-1600.webp 1600w" sizes="(max-width: 860px) 45vw, 24vw" width="800" height="1067" alt="Oracle MICROS Simphony point-of-sale screen" loading="lazy"></div>
           <div class="ph s5"><img src="img/settlers-rack-800.webp" srcset="img/settlers-rack-800.webp 800w, img/settlers-rack-1600.webp 1600w" sizes="(max-width: 860px) 45vw, 32vw" width="800" height="1067" alt="Network rack with switches and blue and yellow patch cables" loading="lazy"></div>
         </div>
@@ -132,9 +156,8 @@
         <div class="lab-copy">
           <h2>The Home Lab Project</h2>
           <h3>A 2016 Alienware, reborn as a headless photo server</h3>
-          <p>I didn't want my photos living only in someone else's cloud. So I wiped an old gaming desktop, installed Ubuntu Server 26.04 with no desktop at all, and run Immich in Docker. My iPhone backs up to it automatically: 9,000+ photos so far.</p>
-          <p>It's reachable from anywhere over a Tailscale VPN, with no ports open on my home router.</p>
-          <p class="catch"><strong>The catch I'm proudest of</strong>While auditing the setup, I found one of the server's interfaces sitting on a public ISP address. I shut it off, and now the only way in is through the VPN.</p>
+          <p>I turned an old gaming desktop into a headless Ubuntu Server running Immich in Docker. My iPhone backs up to it automatically (9,000+ photos so far), and I reach it from anywhere over Tailscale.</p>
+          <p class="catch"><strong>The catch I'm proudest of</strong>I found one of the server's interfaces sitting on a public ISP address and shut it off. Now the only way in is the VPN.</p>
           <a class="arrow-link" href="homelab.html"><span>Read the build write-up</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
@@ -160,14 +183,14 @@
       <div class="wrap">
         <div class="section-head">
           <h2>More projects</h2>
-          <p>Client work from my capstone, plus coursework where I designed databases, wrote software, and handled the legal paperwork side of security.</p>
+          <p>Capstone client work, plus coursework in databases, software, and security policy.</p>
         </div>
         <ul class="index">
           <li>
             <a class="index-row" href="documents/dual-platform-advertiser-approval-system.pdf" target="_blank" rel="noopener">
               <span class="meta">Capstone · Client</span>
               <h3>Digital Signage Content Database</h3>
-              <p>Configured the advertising that plays across a beverage company's automated dispensers, then built a filterable content database with Supabase and Codex.</p>
+              <p>Ads for a beverage company's automated dispensers, managed in a filterable database I built with Supabase.</p>
               <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </a>
           </li>
@@ -175,7 +198,7 @@
             <a class="index-row" href="documents/flix2you-database-project.pdf" target="_blank" rel="noopener">
               <span class="meta">Academic · Team</span>
               <h3>Flix2You Streaming Database</h3>
-              <p>Database design for a fictional streaming company: updated ERDs and documented hardware, software, and staffing in Visio and Access.</p>
+              <p>ERDs and system documentation for a fictional streaming company, in Visio and Access.</p>
               <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </a>
           </li>
@@ -183,7 +206,7 @@
             <a class="index-row" href="documents/mock-legal-documentation.pdf" target="_blank" rel="noopener">
               <span class="meta">Academic · Policy</span>
               <h3>Healthcare Privacy Policy Proposal</h3>
-              <p>Wrote and organized the legal documentation for a three-person team proposing a privacy policy for a healthcare corporation.</p>
+              <p>I wrote the legal documentation for a team's healthcare privacy policy proposal.</p>
               <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </a>
           </li>
@@ -191,7 +214,7 @@
             <div class="index-row">
               <span class="meta">Academic</span>
               <h3>Weather Application</h3>
-              <p>A Java desktop weather app with a graphical interface, XML data handling, and a Microsoft Access database behind it.</p>
+              <p>A Java desktop app with a GUI, XML data, and an Access database.</p>
               <span class="go none" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 12h8"/></svg></span>
             </div>
           </li>
@@ -199,52 +222,12 @@
       </div>
     </section>
 
-    <!-- Leadership -->
-    <section id="leadership">
-      <div class="wrap lead-grid">
-        <div class="lead-photos">
-          <div class="ph"><img src="img/GavanAward-800.webp" srcset="img/GavanAward-800.webp 800w, img/GavanAward-1600.webp 1439w" sizes="(max-width: 900px) 90vw, 32vw" width="800" height="1200" alt="Gavan Quimby receiving an award certificate at Penn State Scranton" loading="lazy"></div>
-          <div class="ph"><img src="img/sga-headshot-800.webp" srcset="img/sga-headshot-800.webp 800w, img/sga-headshot-1600.webp 1365w" sizes="(max-width: 900px) 45vw, 16vw" width="800" height="1200" alt="Gavan Quimby in a suit and tie during his term as Student Government president" loading="lazy"></div>
-          <div class="ph"><img src="img/penn-state-scranton-logo-800.webp" srcset="img/penn-state-scranton-logo-800.webp 780w" sizes="(max-width: 900px) 45vw, 16vw" width="780" height="585" alt="Penn State Scranton campus sign framed by flowering branches" loading="lazy"></div>
-        </div>
-        <div class="lead-copy">
-          <h2>Leading beyond the help desk</h2>
-          <p class="lede" style="margin:24px 0 36px">Two terms as Student Government president at Penn State Scranton, representing 26+ clubs and organizations.</p>
-          <div class="entry">
-            <h3>President, Student Government Association</h3>
-            <p class="meta">Penn State Scranton · Apr 2024 – May 2026</p>
-            <ul>
-              <li>Partnered with staff and faculty to allocate student funds to campus projects, including a new student garden and pavilion.</li>
-              <li>Drafted and presented legislation to 18 Penn State SGAs on Canva Pro access, advisor feedback surveys, and AI syllabus monitoring.</li>
-              <li>Grew student engagement, organization count, and retention over two terms.</li>
-            </ul>
-          </div>
-          <div class="entry">
-            <h3>Work-Study, Student Engagement Office</h3>
-            <p class="meta">Penn State Scranton · Sep 2023 – Jun 2026</p>
-            <ul>
-              <li>Tracked student and event attendance in Discover East, coordinated logistics for large campus events, and supported staff with administrative work.</li>
-            </ul>
-          </div>
-          <div class="entry">
-            <h3>B.S. Information Technology, Cybersecurity Focus</h3>
-            <p class="meta">The Pennsylvania State University, Scranton · May 2026 · Minor in Business Administration</p>
-          </div>
-          <ul class="honors" aria-label="Honors">
-            <li><b>SGA President Award</b>Penn State Scranton, 2025</li>
-            <li><b>Patrick J. Rose Award</b>Penn State Scranton, 2024</li>
-            <li><b>Dean's List</b>2023 – 2026</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <!-- Skills -->
-    <section class="field field-gray" id="skills">
+    <section class="field field-gray" id="credentials">
       <div class="wrap">
         <div class="section-head">
           <h2>What I work with</h2>
-          <p>Certified in the CompTIA trifecta in summer 2026, all three active through September 2029, and practiced on real tickets, real closets, and my own server.</p>
+          <p>Three CompTIA certifications, all active through September 2029, and a Penn State IT degree.</p>
         </div>
         <div class="skills">
           <div>
@@ -269,6 +252,11 @@
           <li><img src="img/badge-network-plus.webp" width="240" height="240" alt="CompTIA Network+ certified badge" loading="lazy"><div><strong>CompTIA Network+</strong><span class="meta">Earned Jul 2026</span><span class="valid">Valid through Sep 2029</span></div></li>
           <li><img src="img/badge-a-plus.webp" width="240" height="240" alt="CompTIA A+ certification badge" loading="lazy"><div><strong>CompTIA A+</strong><span class="meta">Earned Jul 2026</span><span class="valid">Valid through Sep 2029</span></div></li>
         </ul>
+        <dl class="degree">
+          <div><dt>Degree</dt><dd>B.S. Information Technology, Cybersecurity Focus</dd></div>
+          <div><dt>School</dt><dd>Penn State Scranton · May 2026</dd></div>
+          <div><dt>Minor</dt><dd>Business Administration</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -277,7 +265,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Lately on LinkedIn</h2>
-          <p>My three most recent posts: industry takes, NEPA networking events, and life in campus IT. Scroll inside a post to read it, or open it on LinkedIn.</p>
+          <p>My three latest posts. Scroll inside one to read it, or open it on LinkedIn.</p>
         </div>
         <div class="posts" id="posts" data-profile="https://www.linkedin.com/in/gavan-quimby/"></div>
         <p style="margin-top:32px"><a class="arrow-link ext" href="https://www.linkedin.com/in/gavan-quimby/recent-activity/all/" target="_blank" rel="noopener"><span>See all my posts on LinkedIn</span>
@@ -332,6 +320,6 @@
   </footer>
 
   <script src="posts.js?v=3"></script>
-  <script src="site.js?v=3"></script>
+  <script src="site.js?v=5"></script>
 </body>
 </html>

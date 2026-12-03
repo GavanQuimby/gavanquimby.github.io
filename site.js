@@ -31,7 +31,7 @@
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         navLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
-        var id = en.target.id === 'field' || en.target.id === 'lab' ? 'work' : en.target.id === 'skills' ? 'leadership' : en.target.id;
+        var id = en.target.id === 'field' || en.target.id === 'lab' ? 'work' : en.target.id;
         if (map[id]) map[id].setAttribute('aria-current', 'true');
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
@@ -53,6 +53,8 @@
         f.title = 'LinkedIn post: ' + (p.topic || 'post ' + (i + 1));
         f.loading = 'lazy';
         f.setAttribute('allowfullscreen', '');
+        f.addEventListener('load', function () { f.classList.add('is-loaded'); });
+        setTimeout(function () { f.classList.add('is-loaded'); }, 4000);
         card.appendChild(f);
         var foot = document.createElement('a');
         foot.className = 'post-foot';
@@ -86,6 +88,62 @@
       } else { window.location.href = 'mailto:' + text; }
     });
   });
+
+
+  // "How I got here": click-through photo chapters
+  var story = document.getElementById('story');
+  if (story) {
+    var pics = [].slice.call(story.querySelectorAll('.story-pic'));
+    var chs = [].slice.call(story.querySelectorAll('.story-ch'));
+    var dots = [].slice.call(story.querySelectorAll('.story-dot'));
+    var prev = story.querySelector('[data-step="-1"]');
+    var next = story.querySelector('[data-step="1"]');
+    var live = story.querySelector('.story-live');
+    var n = pics.length, cur = 0;
+    story.classList.add('is-ready');
+
+    function sync() {
+      chs.forEach(function (c, i) { c.classList.toggle('is-on', i === cur); c.setAttribute('aria-hidden', i === cur ? 'false' : 'true'); });
+      dots.forEach(function (d, i) { d.classList.toggle('is-on', i === cur); if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      prev.disabled = cur === 0;
+      next.disabled = cur === n - 1;
+    }
+    function go(to) {
+      if (to < 0 || to >= n || to === cur) return;
+      var dir = to > cur ? 1 : -1;
+      story.setAttribute('data-dir', String(dir));
+      // whatever is showing now becomes the base the new photo wipes over; older layers drop away
+      pics.forEach(function (p, i) { p.classList.remove('is-under'); if (i !== to) p.classList.remove('is-on', 'from-below', 'from-above'); });
+      pics[cur].classList.add('is-under');
+      var inc = pics[to];
+      inc.classList.remove('is-on');
+      inc.classList.add(dir > 0 ? 'from-below' : 'from-above');
+      void inc.offsetWidth; // commit the start state so the wipe runs
+      inc.classList.remove('from-below', 'from-above');
+      inc.classList.add('is-on');
+      cur = to;
+      sync();
+      live.textContent = 'Photo ' + (cur + 1) + ' of ' + n + ': ' + chs[cur].querySelector('h3').textContent;
+    }
+    prev.addEventListener('click', function () { go(cur - 1); });
+    next.addEventListener('click', function () { go(cur + 1); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.getAttribute('data-i')); }); });
+    story.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); }
+    });
+    // swipe on touch screens
+    var sx = null, sy = 0;
+    var stage = story.querySelector('.story-stage');
+    stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+      sx = null;
+    });
+    sync();
+  }
 
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
