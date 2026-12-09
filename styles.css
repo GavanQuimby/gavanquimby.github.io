@@ -209,22 +209,25 @@ main > section + section { border-top: 6px solid var(--divider); }
 .hero-facts li { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; color: var(--ink-2); }
 .hero-facts svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
 
-.portrait { position: relative; }
-.portrait-frame { overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; background: var(--paper-3); }
-.portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
-.portrait-tag {
-  position: absolute; left: -18px; bottom: 28px;
-  display: flex; align-items: center; gap: 10px;
-  background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius);
-  padding: 10px 16px 10px 12px; box-shadow: var(--shadow); font-size: 0.88rem; font-weight: 500;
+.portrait { position: relative; isolation: isolate; }
+/* framed photo: a mat with a fine Pugh Blue rule, plus an offset outline behind it for depth */
+.portrait-frame {
+  overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 5;
+  padding: 10px; background: var(--paper-2); border: 1px solid rgba(150, 190, 230, 0.55);
 }
-.portrait-tag .dot { width: 9px; height: 9px; border-radius: 50%; background: #4cc27a; box-shadow: 0 0 0 4px rgba(76, 194, 122, 0.2); }
+.portrait-frame img { border-radius: var(--radius); background: var(--paper-3); }
+.portrait::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; transform: translate(16px, 16px);
+  border: 2px solid var(--sky); border-radius: var(--radius-lg); pointer-events: none;
+}
+.portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
   .portrait { order: -1; max-width: 420px; }
-  .portrait-frame { aspect-ratio: 5 / 4; }
-  .portrait-tag { left: 12px; bottom: 12px; }
+  .portrait-frame { aspect-ratio: 5 / 4; padding: 8px; }
+  .portrait::before { transform: translate(10px, 10px); }
+  .portrait { margin-right: 10px; }
 }
 
 /* Hero entrance: one authored moment, played once */
@@ -235,8 +238,7 @@ main > section + section { border-top: 6px solid var(--divider); }
 [data-enter] > .hero-actions { animation: rise-support 560ms var(--ease-out) 180ms both; }
 [data-enter] > .hero-facts { animation: fade 500ms ease-out 230ms both; }
 .portrait-frame { animation: unveil 1000ms var(--ease-in-out) 40ms both; }
-.portrait-frame img { animation: settle 1300ms var(--ease-out) 40ms both; }
-.portrait-tag { animation: fade 400ms ease-out 900ms both; }
+.portrait::before { animation: fade 500ms ease-out 700ms both; }
 @keyframes rise-lead { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes rise-support { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
