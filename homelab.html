@@ -1,139 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Self-Hosted Backup Server | Gavan Quimby</title>
-  <meta name="description" content="How Gavan Quimby turned a 2016 Alienware desktop into a headless Ubuntu Server running Immich in Docker, behind a Tailscale VPN.">
-  <meta name="theme-color" content="#0e1d35">
-  <link rel="canonical" href="https://gavanquimby.github.io/homelab.html">
-  <meta property="og:title" content="Self-Hosted Backup Server | Gavan Quimby">
-  <meta property="og:description" content="How Gavan Quimby turned a 2016 Alienware desktop into a headless Ubuntu Server running Immich in Docker, behind a Tailscale VPN.">
-  <meta property="og:image" content="https://gavanquimby.github.io/og.jpg">
-  <meta property="og:url" content="https://gavanquimby.github.io/homelab.html">
-  <meta property="og:type" content="article">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23001e44'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='17' fill='%23d9d4c8' text-anchor='middle'%3EG%3C/text%3E%3Ccircle cx='24.5' cy='21' r='2.2' fill='%231e407c'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Personal Home Lab | Gavan Quimby</title>
+<meta name="description" content="How Gavan Quimby turned a 2016 Alienware desktop into a headless Ubuntu Server running Immich in Docker, behind a Tailscale VPN.">
+<meta name="theme-color" content="#001E44">
+<link rel="canonical" href="https://gavanquimby.github.io/homelab.html">
+<meta property="og:title" content="My Personal Home Lab | Gavan Quimby">
+<meta property="og:description" content="How Gavan Quimby turned a 2016 Alienware desktop into a headless Ubuntu Server running Immich in Docker, behind a Tailscale VPN.">
+<meta property="og:image" content="https://gavanquimby.github.io/og.jpg">
+<meta property="og:url" content="https://gavanquimby.github.io/homelab.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/big-shoulders-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+<header class="head-header">
+<div class="head-box">
+<a class="head-link" href="index.html#top"><img alt="Home" class="head-photo" height="120" src="img/gavan-logo-gold.svg" width="140"/></a>
+<button aria-controls="menu" aria-expanded="false" class="menu-btn head-button" type="button"><svg aria-hidden="true" fill="none" height="20" stroke="#E9B949" stroke-width="2.5" viewBox="0 0 24 24" width="20"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
+<nav aria-label="Main" class="nav-links head-menu" id="menu">
+<a class="nav-link" href="index.html#work">Work</a>
+<a class="nav-link" href="index.html#credentials">Credentials</a>
+<a class="nav-link" href="index.html#settlers">Settlers</a>
+<a class="nav-link" href="index.html#projects">Projects</a>
+<a class="nav-link" href="index.html#github">GitHub</a>
+<a class="nav-link" href="index.html#student-government">Leadership</a>
+<a class="nav-link" href="index.html#volunteering">Volunteerism</a>
+<a class="nav-link" href="index.html#linkedin">LinkedIn</a>
+<a class="nav-link" href="index.html#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="page-hero">
+<div class="page-wrap">
+<a class="page-back" href="index.html#projects">Back to the portfolio</a>
+<h1>My Personal Home Lab</h1>
+<p class="page-date">September to November 2026</p>
+<p class="page-lede">I didn't want my photos living only in someone else's cloud, so I turned an old 2016 Alienware desktop into a headless Linux server that backs up my phone automatically. It's reachable from anywhere through a private VPN, and nothing is exposed to the open internet.</p>
+<dl class="page-facts">
+<div><dt>9,000+</dt><dd>photos backed up from iOS</dd></div>
+<div><dt>4</dt><dd>Docker containers</dd></div>
+<div><dt>26.04</dt><dd>Ubuntu Server LTS, headless</dd></div>
+<div><dt>2016</dt><dd>desktop, repurposed as a server</dd></div>
+</dl>
+</div>
+</section>
 
-  <header class="site-header">
-    <nav class="wrap nav" aria-label="Main">
-      <a class="wordmark" href="index.html" aria-label="Gavan Quimby, home">Gavan Quimby<i aria-hidden="true"></i></a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="index.html#work">Work</a></li>
-        <li><a href="index.html#projects">Projects</a></li>
-        <li><a href="index.html#leadership">Leadership</a></li>
-        <li><a href="index.html#linkedin">LinkedIn</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-        <li><a class="nav-cta" href="documents/gavan-quimby-resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
-      </ul>
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
-      </button>
-    </nav>
-  </header>
-
-
-  <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
-        <a class="crumb" href="index.html#lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6 6-6-6 6-6"/></svg>Back to the portfolio</a>
-        <div data-enter>
-          <p class="meta">Home lab · Sep – Nov 2026</p>
-          <h1>A self-hosted <em>backup server</em></h1>
-          <p class="lede">I didn't want my photos living only in someone else's cloud, so I turned an old 2016 Alienware desktop into a headless Linux server that backs up my phone automatically. It's reachable from anywhere through a private VPN, and nothing is exposed to the open internet.</p>
-        </div>
-        <dl class="figures">
-          <div><dt>9,000+</dt><dd>photos backed up from iOS</dd></div>
-          <div><dt>4</dt><dd>Docker containers</dd></div>
-          <div><dt>26.04</dt><dd>Ubuntu Server LTS, headless</dd></div>
-          <div><dt>2016</dt><dd>desktop, repurposed as a server</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap lab">
-        <div class="lab-copy">
-          <h2>The stack</h2>
-          <p style="margin-top:24px">The server runs headless, with no monitor or keyboard; I manage it entirely over SSH. Immich, an open-source photo platform, runs as four containers defined in one Docker Compose file, so the whole thing is easy to rebuild or move to new hardware.</p>
-          <p>My phone talks to the server over Tailscale, a WireGuard-based VPN. Instead of forwarding ports on my home router, only devices signed in to my private network can reach it.</p>
-        </div>
-        <figure class="terminal" aria-label="Diagram of the server stack">
-          <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>alienware-2016 · ubuntu server 26.04</span></div>
-<pre><span class="o">iPhone</span>
+<section class="page-band page-white">
+<div class="page-wrap page-split">
+<div>
+<h2>The Stack</h2>
+<p>The server runs headless, with no monitor or keyboard; I manage it entirely over SSH. Immich, an open-source photo platform, runs as four containers defined in one Docker Compose file, so the whole thing is easy to rebuild or move to new hardware.</p>
+<p>My phone talks to the server over Tailscale, a WireGuard-based VPN. Instead of forwarding ports on my home router, only devices signed in to my private network can reach it.</p>
+</div>
+<figure class="page-terminal" aria-label="Diagram of the server stack">
+<pre><b>iPhone</b>
   │  tailscale (wireguard)
   ▼
-<span class="g">immich-server</span>            <span class="c"># web + api</span>
-  ├── <span class="g">immich-machine-learning</span>
-  ├── <span class="g">postgres</span>             <span class="c"># metadata</span>
-  └── <span class="g">valkey</span>               <span class="c"># cache, jobs</span>
+<b>immich-server</b>            <i># web + api</i>
+  ├── <b>immich-machine-learning</b>
+  ├── <b>postgres</b>             <i># metadata</i>
+  └── <b>valkey</b>               <i># cache, jobs</i>
 
-<span class="c"># admin: ssh over the tailnet only</span></pre>
-        </figure>
-      </div>
-    </section>
+<i># admin: ssh over the tailnet only</i></pre>
+</figure>
+</div>
+</section>
 
-    <section>
-      <div class="wrap">
-        <div class="section-head">
-          <h2>How I built it</h2>
-          <p>Five steps, from BIOS settings to a locked-down remote connection.</p>
-        </div>
-        <ol class="steps">
-          <li><h3>Prepped the hardware</h3><p>Set Secure Boot and switched storage to SATA AHCI in the BIOS for a clean Linux install, then built UEFI install media.</p></li>
-          <li><h3>Installed Ubuntu Server, headless</h3><p>Installed Ubuntu Server 26.04 LTS without a desktop environment and moved all administration to SSH.</p></li>
-          <li><h3>Networked it over Wi-Fi</h3><p>Configured wireless networking with netplan so the box can live wherever it fits, not next to the router.</p></li>
-          <li><h3>Deployed Immich with Docker Compose</h3><p>Brought up the application, machine-learning, PostgreSQL, and Valkey containers, then pointed the iOS app at the server and backed up 9,000+ photos.</p></li>
-          <li><h3>Locked down remote access</h3><p>Set up Tailscale so I can reach the server from anywhere without opening a single port on my home network.</p></li>
-        </ol>
-      </div>
-    </section>
+<section class="page-band">
+<div class="page-wrap">
+<h2>How I Built It</h2>
+<p class="page-intro">Five steps, from BIOS settings to a locked-down remote connection.</p>
+<ol class="page-steps">
+<li><h3>Prepped the Hardware</h3><p>Set Secure Boot and switched storage to SATA AHCI in the BIOS for a clean Linux install, then built UEFI install media.</p></li>
+<li><h3>Installed Ubuntu Server, Headless</h3><p>Installed Ubuntu Server 26.04 LTS without a desktop environment and moved all administration to SSH.</p></li>
+<li><h3>Networked It Over Wi-Fi</h3><p>Configured wireless networking with netplan so the box can live wherever it fits, not next to the router.</p></li>
+<li><h3>Deployed Immich With Docker Compose</h3><p>Brought up the application, machine-learning, PostgreSQL, and Valkey containers, then pointed the iOS app at the server and backed up 9,000+ photos.</p></li>
+<li><h3>Locked Down Remote Access</h3><p>Set up Tailscale so I can reach the server from anywhere without opening a single port on my home network.</p></li>
+</ol>
+</div>
+</section>
 
-    <section class="field">
-      <div class="wrap lab">
-        <h2>The security catch</h2>
-        <p class="lede" style="color:#d8deea">While reviewing the network setup, I found that one of the server's interfaces was reachable on a public address from my ISP. I identified it and shut it off, so access only goes through the VPN. It was a good reminder to check what's actually exposed instead of assuming.</p>
-      </div>
-    </section>
+<section class="page-band page-navy">
+<div class="page-wrap page-split">
+<h2>The Security Catch</h2>
+<p class="page-big">While reviewing the network setup, I found that one of the server's interfaces was reachable on a public address from my ISP. I identified it and shut it off, so access only goes through the VPN. It was a good reminder to check what's actually exposed instead of assuming.</p>
+</div>
+</section>
 
-    <section>
-      <div class="wrap two-col">
-        <div>
-          <h3>What I practiced</h3>
-          <ul><li>Linux server administration from the command line</li><li>Container orchestration with Docker Compose</li><li>VPN-based remote access with zero open ports</li><li>Auditing my own network for exposure</li></ul>
-        </div>
-        <div>
-          <h3>What's next</h3>
-          <ul><li>An automated off-site copy of the photo library</li><li>Monitoring and alerts for disk health and uptime</li><li>More self-hosted services on the same host</li></ul>
-        </div>
-      </div>
-    </section>
+<section class="page-band page-white">
+<div class="page-wrap page-split">
+<div>
+<h2 class="page-h2-small">What I Practiced</h2>
+<ul class="page-list"><li>Linux server administration from the command line</li><li>Container orchestration with Docker Compose</li><li>VPN-based remote access with zero open ports</li><li>Auditing my own network for exposure</li></ul>
+</div>
+<div>
+<h2 class="page-h2-small">What's Next</h2>
+<ul class="page-list"><li>An automated off-site copy of the photo library</li><li>Monitoring and alerts for disk health and uptime</li><li>More self-hosted services on the same host</li></ul>
+</div>
+</div>
+</section>
+</main>
+<footer class="page-foot">
+<div class="page-wrap page-foot-row">
+<a class="page-foot-title" href="index.html#contact">Let's Talk</a>
+<div class="page-foot-links">
+<a href="mailto:gavanquimby@gmail.com">Email</a>
+<a href="https://www.linkedin.com/in/gavan-quimby/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://github.com/gavanquimby" target="_blank" rel="noopener">GitHub</a>
+</div>
+</div>
+</footer>
 
-    <section>
-      <div class="wrap next-up">
-        <h2>Want to talk shop?</h2>
-        <a class="btn btn-primary" href="index.html#contact">Get in touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <span>© <span id="year">2026</span> Gavan Quimby · Northeastern Pennsylvania</span>
-      <span class="foot-links">
-        <a href="https://www.linkedin.com/in/gavan-quimby/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/gavanquimby" target="_blank" rel="noopener">GitHub</a>
-        <a href="#main">Back to top ↑</a>
-      </span>
-    </div>
-  </footer>
-
-  <script src="site.js?v=3"></script>
+</div>
+<script src="site.js"></script>
 </body>
 </html>
